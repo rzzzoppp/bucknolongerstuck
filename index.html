@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Call of the Wild</title>
+<meta name="description" content="A character analysis video of Buck and an artwork with a written explanation, by Belal Mohamed Shosha.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Fell;src:url(fell.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fell;font-style:italic;src:url(fell-i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Aleg;src:url(aleg.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Aleg;font-style:italic;src:url(aleg-i.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--ink:#21171b;--paper:#efe9d6;--red:#c4202b;--night:#122a40;--fur:light-dark(#dc9c63,#3a2723);--on-fur:light-dark(#21171b,#efe9d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font:18px/1.5 Aleg,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Fell,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(34px,4.4vw,48px)}h3{font-size:27px}
+p,ul,ol{margin:0}
+img,video{display:block;width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section,header,footer{padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+
+header .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 40px;padding-block:22px 18px}
+header p{margin-top:6px}
+nav{display:flex;gap:26px}
+nav a,.yt a{color:inherit;padding-block:10px;text-underline-offset:5px;text-decoration-thickness:1px}
+nav a:hover,.yt a:hover{text-decoration-thickness:3px}
+
+#video{padding-bottom:clamp(36px,5vw,64px)}
+.film{display:grid;grid-template-columns:minmax(0,1fr) 208px;gap:24px;max-width:min(1240px,calc((100svh - 160px)*1.778 + 232px));margin:auto;min-width:min(100%,760px)}
+.screen{position:relative;align-self:start;background:#e6e0cc}
+video{aspect-ratio:16/9;background:#e6e0cc}
+#play{position:absolute;left:7%;bottom:9%;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 24px 8px 18px;background:var(--red);color:#fff;font-size:20px}
+#play:hover{background:#a51821}
+#play svg{width:18px;height:20px;fill:currentColor}
+#play[hidden]{display:none}
+.yt{grid-area:2/1;margin-top:-10px}
+.yt a{display:inline-block;font-size:20px}
+.chap{grid-area:1/2;list-style:none;padding:0;display:flex;flex-direction:column;justify-content:space-between}
+.chap button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:4px 12px;text-align:left}
+.chap button:hover{background:#3b2a2f}
+.chap [aria-current]{background:var(--paper)!important;color:var(--ink)}
+.chap span+span{font-variant-numeric:tabular-nums}
+
+#artwork{background:var(--night);padding-block:clamp(40px,5vw,72px)}
+.art{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:28px clamp(28px,3.4vw,52px)}
+.art h2{grid-column:1/-1}
+#zoom{display:block;width:100%;cursor:zoom-in}
+.pic p{margin-top:12px;font-style:italic}
+.why{display:grid;gap:12px;align-content:start}
+.mean{grid-column:1/-1;display:grid;gap:20px}
+.mean ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,2.6vw,40px)}
+.mean b{font:400 21px/1.2 Fell,Georgia,serif;color:#eab080}
+
+#words{background:var(--fur);color:var(--on-fur);padding-block:clamp(40px,5vw,72px)}
+.lead{max-width:62ch;margin:12px 0 34px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(24px,3vw,44px)}
+.cards button{display:block;width:100%;position:relative}
+.cards button span{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);padding:5px 12px;line-height:1.3;font-variant-numeric:tabular-nums}
+.cards button:hover span{background:var(--red);color:#fff}
+.cards h3{margin:16px 0 8px}
+q{quotes:none;font-style:italic}
+cite{font-style:normal;font-size:15px;white-space:nowrap}
+
+footer{padding-block:30px 40px}
+footer p+p{margin-top:4px}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100%;max-width:none;max-height:none;background:var(--night);color:var(--paper);overflow:auto}
+dialog img{width:max(100%,1500px);cursor:zoom-out}
+dialog button{position:fixed;top:14px;right:14px;min-height:44px;padding:6px 20px;background:var(--red);color:#fff}
+
+@media(max-width:1000px){
+ .mean ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .film{grid-template-columns:minmax(0,1fr);max-width:none;gap:16px}
+ .yt,.chap{grid-area:auto}
+ .yt{margin-top:-8px}
+ .chap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 10px}
+ .art{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ body{font-size:17px}
+ .chap{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .screen{margin-inline:calc(-1*max(5vw,16px))}
+ .chap button{padding-inline:8px}
+ #play{font-size:18px;min-height:44px;padding-block:4px;bottom:8%}
+ .mean ul,.cards{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="in">
+  <div>
+    <h1>The Call of the Wild</h1>
+    <p>Belal Mohamed Shosha, class 11/C. English teacher: Dr. Rania</p>
+  </div>
+  <nav aria-label="On this page"><a href="#video">Video</a><a href="#artwork">Artwork</a><a href="#words">Script and quotes</a></nav>
+</div></header>
+
+<main>
+<section id="video" aria-label="Character analysis video">
+  <div class="film">
+    <div class="screen">
+      <video id="film" src="buck.mp4" poster="poster.jpg" width="1280" height="720" controls playsinline preload="metadata" aria-label="Buck, from house dog to Ghost Dog: a character analysis of The Call of the Wild"></video>
+      <button id="play" type="button" hidden><svg viewBox="0 0 18 20" aria-hidden="true"><path d="M0 0l18 10L0 20z"/></svg><span id="playText">Play video, 4:03</span></button>
+    </div>
+    <p class="yt"><a id="yt" href="https://youtu.be/Lvg29ZRTMvc" target="_blank" rel="noopener">Watch in 1080p on YouTube</a></p>
+    <ol class="chap" aria-label="Parts of the video">
+      <li><button type="button" data-t="0"><span>Opening</span><span>0:00</span></button></li>
+      <li><button type="button" data-t="21.6"><span>Pride</span><span>0:21</span></button></li>
+      <li><button type="button" data-t="38"><span>The club</span><span>0:38</span></button></li>
+      <li><button type="button" data-t="64.4"><span>Survival</span><span>1:04</span></button></li>
+      <li><button type="button" data-t="96.5"><span>The wish to lead</span><span>1:36</span></button></li>
+      <li><button type="button" data-t="127"><span>Love</span><span>2:07</span></button></li>
+      <li><button type="button" data-t="158.2"><span>Two loyalties</span><span>2:38</span></button></li>
+      <li><button type="button" data-t="179.4"><span>Loss</span><span>2:59</span></button></li>
+      <li><button type="button" data-t="197.3"><span>Ending</span><span>3:17</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<section id="artwork"><div class="in art">
+  <h2>The Song of the Pack</h2>
+  <div class="pic">
+    <button id="zoom" type="button" aria-label="See the picture larger"><img src="song.jpg" width="1400" height="990" alt="Picture of Buck, dark brown against a full moon, howling as he leaps from a snowy rock. Northern lights glow in the night sky, and a pack of howling wolves runs below him. In front, a leash runs from a sled stuck in the snow to a snapped, empty collar."></button>
+    <p>Select the picture to see it larger.</p>
+  </div>
+  <div class="why">
+    <h3>Why I chose this scene</h3>
+    <p>This is the last image in the novel. After John Thornton dies, Buck joins the wolves, and London describes him <q>“running at the head of the pack through the pale moonlight or glimmering borealis, leaping gigantic above his fellows.”</q> I chose it because it shows who Buck has become. He starts the story as a judge’s dog in California and ends it as the leader of a wild pack.</p>
+    <p>I chose this art style because Buck’s world is simple and harsh. The story feels like a legend by the end, and this is what the art style gives.</p>
+  </div>
+  <div class="mean">
+    <h3>What the picture means</h3>
+    <ul>
+      <li><b>Buck is the only brown animal.</b> The wolves, trees and sky are blue, but Buck is brown, with the brown muzzle and white chest London gives him. He belongs to the pack, but he is still <q>“like, and yet unlike, all other wolves.”</q></li>
+      <li><b>The moon frames his open mouth.</b> London says Buck <q>“sings a song of the younger world, which is the song of the pack.”</q> For most of the book he hears the call. Here he is the one calling.</li>
+      <li><b>The lines in the sky</b> bend around the moon like sound waves and northern lights, so his song seems to fill the whole land.</li>
+      <li><b>The stuck sled and the snapped collar</b> are not in London’s last scene. I added them to show the life Buck has left behind. The leash is still tied to the sled, but the collar at the other end is empty. Without him the sled goes nowhere, and he is free: <q>“The last tie was broken. Man and the claims of man no longer bound him.”</q></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="words"><div class="in">
+  <h2>Every word of the video</h2>
+  <p class="lead">The note after each quote says where it comes from: a chapter of the novel, or the 2020 film. Select a picture to play the video from that part.</p>
+  <div class="cards">
+    <article><button type="button" data-t="0" aria-label="Play the opening"><img src="p-opening.jpg" width="760" height="428" alt="" loading="lazy"><span>0:00</span></button>
+      <h3>Opening</h3>
+      <p>In the far North, people tell a story about a Ghost Dog that runs at the head of a wolf pack. What they don’t know is that he grew up in California, sleeping by a judge’s fire. His name is Buck. This is how he changed, and why.</p></article>
+    <article><button type="button" data-t="21.6" aria-label="Play from Pride"><img src="p-pride.jpg" width="760" height="428" alt="" loading="lazy"><span>0:21</span></button>
+      <h3>Pride</h3>
+      <p>At Judge Miller’s house, Buck has everything. Jack London says he lived <q>“the life of a sated aristocrat.”</q> <cite>(chapter 1)</cite> What drives him here is pride. He thinks the whole place belongs to him, and nothing has ever tested him.</p></article>
+    <article><button type="button" data-t="38" aria-label="Play from The club"><img src="p-club.jpg" width="760" height="428" alt="" loading="lazy"><span>0:38</span></button>
+      <h3>The club</h3>
+      <p>Then gold is found in the North, and strong dogs are suddenly worth money. The gardener’s helper steals Buck and sells him. A man in a red sweater beats him with a club until he stops fighting back. <q>“He was beaten (he knew that); but he was not broken.”</q> <cite>(chapter 1)</cite> Buck learns when to obey, but he never gives up inside. The 2020 film keeps this line almost word for word.</p></article>
+    <article><button type="button" data-t="64.4" aria-label="Play from Survival"><img src="p-survival.jpg" width="760" height="428" alt="" loading="lazy"><span>1:04</span></button>
+      <h3>Survival</h3>
+      <p>In the North, the only rule is <q>“the law of club and fang.”</q> <cite>(chapter 2)</cite> Buck’s friend Curly tries to be friendly with a husky, and the pack kills her. <q>“So that was the way. No fair play.”</q> <cite>(chapter 2)</cite> Now what drives him is survival. He learns to sleep under the snow, and he steals food. London says the theft proves his <q>“adaptability,”</q> but also <q>“the decay or going to pieces of his moral nature.”</q> <cite>(chapter 2)</cite> Buck is getting stronger, and he is losing something too.</p></article>
+    <article><button type="button" data-t="96.5" aria-label="Play from The wish to lead"><img src="p-lead.jpg" width="760" height="428" alt="" loading="lazy"><span>1:36</span></button>
+      <h3>The wish to lead</h3>
+      <p>Something older is waking up in him. London calls it <q>“the dominant primordial beast.”</q> <cite>(chapter 3)</cite> His rival is Spitz, the lead dog. When they finally fight, Buck wins because he has <q>“a quality that made for greatness—imagination.”</q> <cite>(chapter 3)</cite> In the film, Spitz runs away. In the novel, he dies, so London’s Buck is much darker. Then he refuses to work until he gets the lead. <q>“It was his by right.”</q> <cite>(chapter 4)</cite></p></article>
+    <article><button type="button" data-t="127" aria-label="Play from Love"><img src="p-love.jpg" width="760" height="428" alt="" loading="lazy"><span>2:07</span></button>
+      <h3>Love</h3>
+      <p>Later he is sold to Hal, who starves the team and beats them. One day Buck simply refuses to get up. John Thornton steps in. <q>“If you strike that dog again, I’ll kill you.”</q> <cite>(chapter 5)</cite> With Thornton, Buck finds something new. <q>“Love, genuine passionate love, was his for the first time.”</q> <cite>(chapter 6)</cite> Hunger and pride don’t drive him now. He pulls a thousand-pound sled because Thornton whispers, <q>“As you love me, Buck.”</q> <cite>(chapter 6)</cite></p></article>
+    <article><button type="button" data-t="158.2" aria-label="Play from Two loyalties"><img src="p-loyalties.jpg" width="760" height="428" alt="" loading="lazy"><span>2:38</span></button>
+      <h3>Two loyalties</h3>
+      <p>But at night, <q>“deep in the forest a call was sounding.”</q> <cite>(chapter 6)</cite> Buck runs beside a wild wolf, and it feels like something he has done before. Then he remembers Thornton, and he turns back. This is his hardest challenge. He loves a man, and he belongs to the wild, and he can’t keep both.</p></article>
+    <article><button type="button" data-t="179.4" aria-label="Play from Loss"><img src="p-loss.jpg" width="760" height="428" alt="" loading="lazy"><span>2:59</span></button>
+      <h3>Loss</h3>
+      <p>Then Thornton is killed. In the novel, the Yeehats do it. In the film, it is Hal. <q>“John Thornton was dead. The last tie was broken.”</q> <cite>(chapter 7)</cite> When the wolves come, Buck fights them, and then he joins them.</p></article>
+    <article><button type="button" data-t="197.3" aria-label="Play from the ending"><img src="p-ending.jpg" width="760" height="428" alt="" loading="lazy"><span>3:17</span></button>
+      <h3>Ending</h3>
+      <p>So did Buck turn into a different animal? I don’t think so. His pride, his intelligence and his loyalty were there from the first chapter. The North took away the comfort and showed what was underneath. And he never forgets. Every summer he goes back to the valley where Thornton died, and he howls once. The film says he remembers <q>“kind hands and old masters.”</q> <cite>(film)</cite> He became wild, but he never stopped being Buck.</p></article>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p><i>The Call of the Wild</i>, novel by Jack London, 1903</p>
+  <p><i>The Call of the Wild</i>, film directed by Chris Sanders, 2020</p>
+</div></footer>
+
+<dialog id="big" aria-label="The Song of the Pack, larger"><img alt="The Song of the Pack"><button type="button">Close</button></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i), v=$('film'), play=$('play'), label=$('playText');
+const chaps=[...document.querySelectorAll('.chap button')];
+let whole=null, broken=false;
+
+// The big play button stands in for the player's own controls until the first play.
+v.controls=false; play.hidden=false;
+v.addEventListener('play',()=>{play.hidden=true;v.controls=true});
+
+// If the browser can't stream the file, fetch all of it once and play it from memory.
+const loadWhole=()=>whole??=(async()=>{
+  play.hidden=false; play.disabled=true; label.textContent='Loading';
+  v.pause(); v.controls=false; v.removeAttribute('src'); v.load();   // let go of the stream first, or the fetch waits for it
+  const r=await fetch('buck.mp4',{cache:'no-store'}); if(!r.ok) throw r.status;
+  const total=24677603, parts=[]; let got=0;
+  for(const rd=r.body.getReader();;){
+    const {done,value}=await rd.read(); if(done) break;
+    parts.push(value); got+=value.length;
+    label.textContent='Loading, '+Math.min(99,Math.round(got/total*100))+'%';
+  }
+  v.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+  await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=no});
+  play.disabled=false; label.textContent='Play video, 4:03'; broken=false;
+})().catch(()=>{whole=null;broken=true;play.disabled=false;label.textContent='Try again'});
+
+const canSeek=t=>{for(let i=0;i<v.seekable.length;i++) if(v.seekable.start(i)<=t&&t<=v.seekable.end(i)) return true; return false};
+const start=()=>v.play().catch(()=>{play.hidden=false});
+async function go(t){
+  if(broken){await loadWhole(); if(broken) return}
+  if(t==null) return start();
+  if(v.readyState<1){
+    start();
+    await new Promise(ok=>v.addEventListener('loadedmetadata',ok,{once:true}));
+  }
+  if(!canSeek(t)){await loadWhole(); if(broken) return}
+  v.currentTime=t; start();
+}
+v.addEventListener('error',()=>{if(!whole){broken=true;play.hidden=false;v.controls=false}});
+play.addEventListener('click',()=>go());
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{
+  if(!b.closest('.chap')) $('video').scrollIntoView();
+  go(+b.dataset.t);
+}));
+v.addEventListener('timeupdate',()=>{
+  let now=null; for(const b of chaps) if(v.currentTime+.05>=+b.dataset.t) now=b;
+  for(const b of chaps) b===now?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');
+});
+
+$('yt').addEventListener('click',()=>v.pause());
+
+const big=$('big'), pic=big.querySelector('img');
+$('zoom').addEventListener('click',()=>{pic.src='song-large.jpg';big.showModal();big.scrollTo((big.scrollWidth-big.clientWidth)/2,0)});
+big.addEventListener('click',()=>big.close());
+}
+</script>
+</body>
+</html>
