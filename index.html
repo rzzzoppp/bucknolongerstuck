@@ -207,7 +207,7 @@ const loadWhole=()=>whole??=(async()=>{
   play.hidden=false; play.disabled=true; label.textContent='Loading';
   v.pause(); v.controls=false; v.removeAttribute('src'); v.load();   // let go of the stream first, or the fetch waits for it
   const r=await fetch('buck.mp4',{cache:'no-store'}); if(!r.ok) throw r.status;
-  const total=24510943, parts=[]; let got=0;
+  const total=24518276, parts=[]; let got=0;
   for(const rd=r.body.getReader();;){
     const {done,value}=await rd.read(); if(done) break;
     parts.push(value); got+=value.length;
